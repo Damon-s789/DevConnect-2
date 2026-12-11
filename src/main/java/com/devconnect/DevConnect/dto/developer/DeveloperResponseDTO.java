@@ -23,6 +23,10 @@ public class DeveloperResponseDTO {
     public DeveloperResponseDTO() {}
 
     public static DeveloperResponseDTO from(Developer developer) {
+        return from(developer, developer.getActiveProjectCount());
+    }
+
+    public static DeveloperResponseDTO from(Developer developer, int activeProjectCount) {
         DeveloperResponseDTO response = new DeveloperResponseDTO();
         response.id = developer.getDeveloperId();
         response.name = developer.getName();
@@ -32,20 +36,19 @@ public class DeveloperResponseDTO {
         response.githubUrl = developer.getGitHubURL();
         response.linkedinUrl = developer.getLinkedInURL();
 
-        // Map the Set<Skill> to a List<String> of skill names
-        // The null check guards against lazy-loading scenarios where skills
-        // might not have been fetched from the database yet.
+        // Map the List<Skill> to a sorted List<String> of skill names
         if (developer.getSkills() != null) {
             response.skills = developer.getSkills()
                     .stream()
                     .map(skill -> skill.getName())
+                    .distinct()
                     .sorted()
                     .collect(Collectors.toList());
         } else {
             response.skills = List.of();
         }
 
-        response.activeProjectCount = developer.getActiveProjectCount();
+        response.activeProjectCount = activeProjectCount;
 
         response.createdAt = developer.getCreatedAt();
         response.updatedAt = developer.getUpdatedAt();

@@ -15,7 +15,7 @@ public class Skill {
     @Column(name = "skill_id")
     private Long id;
 
-    @Column(nullable = false, length = 100)
+    @Column(nullable = false, unique = true, length = 100)
     private String name;
 
     @Column(nullable = false, length = 100)
